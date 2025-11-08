@@ -1,0 +1,27 @@
+### ========================================
+### APPOINTMENT API TESTS
+### ========================================
+
+### Variables
+@baseUrl = http://localhost:8080
+@gateway = http://localhost:8765
+@contentType = application/json
+
+### ========================================
+### 1️⃣ BƯỚC 1: Lấy danh sách Loại hình khám
+### ========================================
+GET {{gateway}}/common-info/api/examination-types
+Accept: {{contentType}}
+
+### ========================================
+### 2️⃣ BƯỚC 2: Lấy danh sách Phòng khám theo Loại hình khám
+### ========================================
+### Sử dụng examinationTypeId từ response của Bước 1
+GET {{gateway}}/common-info/api/clinics/by-examination-type/5c5fa187-4e98-4313-bd48-7bd586fea562
+Accept: {{contentType}}
+
+### ========================================
+### 3️⃣ Alternative: Lấy danh sách Phòng khám với query parameter
+### ========================================
+GET {{gateway}}/common-info/api/clinics?examinationTypeId=5c5fa187-4e98-4313-bd48-7bd586fea562
+Accept: {{contentType}}
